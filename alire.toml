@@ -13,10 +13,11 @@ long-description = """
 SPARK-proved BLAKE3 hash function for Ada 2022. Implements the C2SP BLAKE3
 specification with hash, keyed_hash, and derive_key modes. Compression
 function, G function, byte conversions, chunk processing, and CV-stack
-Merkle assembly are formally verified at SPARK level 2: 408/408 proof
-obligations discharged, zero unproved VCs. One justified pragma Assume
-documents the BLAKE3 algorithm-level invariant relating CV stack depth to
-total chunks (see SECURITY.md).
+Merkle assembly are formally verified at SPARK level 2: 482/482 proof
+obligations discharged, zero unproved VCs, zero pragma Assume. The
+BLAKE3 algorithm-level invariant relating CV-stack depth to the chunk
+counter (popcount bound) is a machine-checked theorem, and the
+2**64-byte input cap is an enforced precondition (see SECURITY.md).
 
 No heap allocation, pragma Pure, suitable for embedded and safety-critical
 systems. Extensible output, incremental API (Init/Update/Final), comprehensive

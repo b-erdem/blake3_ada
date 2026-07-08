@@ -12,7 +12,7 @@ function, G function, byte conversions, and CV-stack Merkle assembly proved
 
 ## Key properties
 
-- **Formally verified** — 408 proof obligations, 0 unproved
+- **Formally verified** — 482 proof obligations, 0 unproved
 - **Three modes**: `Hash`, `Keyed_Hash`, `Derive_Key`
 - **Incremental API**: `Init` / `Update` / `Final`
 - **Extensible output** — any length from 1 to 2⁶⁴ bytes per call
@@ -25,7 +25,7 @@ function, G function, byte conversions, and CV-stack Merkle assembly proved
 
 | Property | Status |
 |---|---|
-| Type safety (overflow, range, bounds) | ✅ Proved (SPARK level 2, 408/408 VCs) |
+| Type safety (overflow, range, bounds) | ✅ Proved (SPARK level 2, 482/482 VCs) |
 | Functional correctness vs C2SP spec | ✅ Tested against 18 official vectors |
 | Constant-time execution | ✅ Empirically verified (`BLAKE3.Hash`, Welch *t* = 0.79, cache-CT byte-identical) |
 | FIPS validation | ⚠️ N/A — BLAKE3 is not a FIPS-approved hash. Use only outside FIPS contexts |
