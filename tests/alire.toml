@@ -1,0 +1,17 @@
+name = "blake3_ada_tests"
+description = "Internal test crate for blake3_ada (not published)"
+version = "0.0.0"
+
+authors = ["Baris Erdem"]
+maintainers = ["Baris Erdem <baris@erdem.dev>"]
+maintainers-logins = ["b-erdem"]
+licenses = "GPL-3.0-only"
+
+project-files = ["test_blake3.gpr"]
+
+[[depends-on]]
+blake3_ada = "*"
+gnatprove = "^15.1.0"
+
+[[pins]]
+blake3_ada = { path = ".." }

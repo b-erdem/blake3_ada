@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build + test (Linux x86_64)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Alire
+        uses: alire-project/setup-alire@v4
+        with:
+          version: '2.1.0'
+
+      - name: Build library
+        run: alr -n build
+
+      - name: Build and run tests
+        working-directory: tests
+        run: |
+          alr -n exec -- gprbuild -P test_blake3.gpr
+          ./bin/test_blake3
+
+  prove:
+    name: SPARK proof (level 2)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Alire
+        uses: alire-project/setup-alire@v4
+        with:
+          version: '2.1.0'
+
+      - name: Install gnatprove
+        run: |
+          alr -n toolchain --select gnat_native gprbuild
+          # Most crates already declare gnatprove in depends-on; only
+          # add it when absent (alr errors on duplicate dependencies).
+          grep -q '^gnatprove' alire.toml || alr -n with gnatprove^15.1.0
+
+      - name: Run gnatprove
+        run: alr -n exec -- gnatprove -P blake3_ada.gpr --level=2 --report=fail

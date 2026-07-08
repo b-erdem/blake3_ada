@@ -1,0 +1,91 @@
+=========================
+Summary of SPARK analysis
+=========================
+
+---------------------------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total       Flow                                         Provers   Justified   Unproved
+---------------------------------------------------------------------------------------------------------------------
+Data Dependencies                 .          .                                               .           .          .
+Flow Dependencies                 .          .                                               .           .          .
+Initialization                   24         24                                               .           .          .
+Non-Aliasing                      1          1                                               .           .          .
+Run-time Checks                 239          .                       239 (Trivial 0%, Z3 100%)           .          .
+Assertions                       79          .    79 (CVC5 2%, Trivial 3%, Z3 94%, altergo 1%)           .          .
+Functional Contracts            114          .               114 (CVC5 1%, Z3 99%, altergo 0%)           .          .
+LSP Verification                  .          .                                               .           .          .
+Termination                      25         20                                          5 (Z3)           .          .
+Concurrency                       .          .                                               .           .          .
+---------------------------------------------------------------------------------------------------------------------
+Total                           482    45 (9%)                                       437 (91%)           .          .
+
+
+max steps used for successful proof: 21573
+
+============================
+Most difficult proved checks
+============================
+
+blake3.ads:123:21: postcondition proved in max 1 seconds
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 6 units
+in unit blake3, 30 subprograms and packages out of 30 analyzed
+  BLAKE3 at blake3.ads:3 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (7 checks)
+  BLAKE3.Add_Chunk_CV at blake3.adb:193 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (21 checks)
+  BLAKE3.Chunk_State_Length at blake3.ads:134 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Chunk_State_Start_Flag at blake3.ads:137 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Chunks_Processed at blake3.ads:152 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Derive_Key at blake3.ads:93 flow analyzed (0 errors, 0 checks, 1 warnings and 0 pragma Assume statements) and proved (2 checks)
+  BLAKE3.Final at blake3.ads:129 flow analyzed (0 errors, 0 checks, 1 warnings and 0 pragma Assume statements) and proved (40 checks)
+  BLAKE3.Hash at blake3.ads:79 flow analyzed (0 errors, 0 checks, 1 warnings and 0 pragma Assume statements) and proved (2 checks)
+  BLAKE3.Hasher at blake3.ads:170 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Init at blake3.ads:101 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  BLAKE3.Init_Derive_Key at blake3.ads:111 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  BLAKE3.Init_Internal at blake3.adb:11 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Init_Keyed at blake3.ads:106 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  BLAKE3.Keyed_Hash at blake3.ads:85 flow analyzed (0 errors, 0 checks, 1 warnings and 0 pragma Assume statements) and proved (2 checks)
+  BLAKE3.Lemma_PB_Const at blake3.adb:68 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (10 checks)
+  BLAKE3.Lemma_PB_Step at blake3.adb:32 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (12 checks)
+  BLAKE3.Lemma_Popcount_Bound at blake3.adb:86 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
+  BLAKE3.Lemma_Popcount_Pos at blake3.adb:97 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  BLAKE3.Lemma_Popcount_Step at blake3.adb:52 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (5 checks)
+  BLAKE3.Output_CV at blake3.adb:110 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Output_Root_Bytes at blake3.adb:114 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Pop_Stack at blake3.adb:175 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  BLAKE3.Popcount at blake3.ads:199 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
+  BLAKE3.Popcount_Below at blake3.ads:190 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (7 checks)
+  BLAKE3.Push_Stack at blake3.adb:163 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  BLAKE3.Stack_Depth at blake3.ads:148 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.State_Length at blake3.ads:145 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.To_Byte_Array at blake3.ads:140 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (11 checks)
+  BLAKE3.Update at blake3.ads:117 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (30 checks)
+  BLAKE3.Well_Formed at blake3.ads:161 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+in unit blake3-chunk, 4 subprograms and packages out of 4 analyzed
+  BLAKE3.Chunk at blake3-chunk.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Chunk.Chunk_State_Init at blake3-chunk.ads:6 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  BLAKE3.Chunk.Chunk_State_Output at blake3-chunk.ads:27 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Chunk.Chunk_State_Update at blake3-chunk.ads:15 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (41 checks)
+in unit blake3-compress, 3 subprograms and packages out of 3 analyzed
+  BLAKE3.Compress at blake3-compress.ads:4 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Compress.Chaining_Value at blake3-compress.ads:17 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Compress.Compress at blake3-compress.ads:9 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (69 checks)
+in unit blake3-convert, 8 subprograms and packages out of 8 analyzed
+  BLAKE3.Convert at blake3-convert.ads:4 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Convert.Bytes_From_Words_16 at blake3-convert.ads:28 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (23 checks)
+  BLAKE3.Convert.Bytes_From_Words_8 at blake3-convert.ads:31 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (23 checks)
+  BLAKE3.Convert.Load32_LE at blake3-convert.ads:12 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (7 checks)
+  BLAKE3.Convert.Store32_LE at blake3-convert.ads:15 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (23 checks)
+  BLAKE3.Convert.Store_Word_Trunc at blake3-convert.ads:34 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (32 checks)
+  BLAKE3.Convert.Words_From_Bytes_16 at blake3-convert.ads:22 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (10 checks)
+  BLAKE3.Convert.Words_From_Bytes_8 at blake3-convert.ads:25 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (10 checks)
+in unit blake3-g, 3 subprograms and packages out of 3 analyzed
+  BLAKE3.G at blake3-g.ads:3 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.G.Mix at blake3-g.ads:16 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (28 checks)
+  BLAKE3.G.Rotate_Right_32 at blake3-g.ads:10 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+in unit blake3-tree, 3 subprograms and packages out of 3 analyzed
+  BLAKE3.Tree at blake3-tree.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Tree.Parent_CV at blake3-tree.ads:12 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  BLAKE3.Tree.Parent_Output at blake3-tree.ads:6 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
