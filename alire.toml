@@ -1,4 +1,4 @@
-name = "blake3_ada"
+name = "blake3"
 description = "SPARK-proved BLAKE3 hash function (C2SP specification)"
 version = "1.0.0"
 
