@@ -1,5 +1,6 @@
 with BLAKE3;
 with Interfaces;
+with Ada.Command_Line;
 with Ada.Text_IO; use Ada.Text_IO;
 
 procedure Test_Blake3 is
@@ -26,6 +27,7 @@ procedure Test_Blake3 is
       if Got = Expected then
          Put_Line ("PASS: " & Label);
       else
+         Ada.Command_Line.Set_Exit_Status (Ada.Command_Line.Failure);
          Put_Line ("FAIL: " & Label);
          Put_Line ("  expected: " & Expected);
          Put_Line ("  got:      " & Got);
