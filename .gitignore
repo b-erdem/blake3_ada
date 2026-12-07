@@ -3,6 +3,7 @@ lib/
 config/
 alire/
 tests/obj/
+tests/bin/
 tests/config/
 tests/alire/
 AGENTS.md
