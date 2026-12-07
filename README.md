@@ -33,7 +33,7 @@ function, G function, byte conversions, and CV-stack Merkle assembly proved
 ## Installation
 
 ```bash
-alr with blake3_ada
+alr with blake3~1.0.1
 ```
 
 ## Quick start

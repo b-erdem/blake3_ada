@@ -1,6 +1,6 @@
 name = "blake3"
 description = "SPARK-proved BLAKE3 hash function (C2SP specification)"
-version = "1.0.0"
+version = "1.0.1"
 
 authors = ["Baris Erdem"]
 maintainers = ["Baris Erdem <brserdem@proton.me>"]
